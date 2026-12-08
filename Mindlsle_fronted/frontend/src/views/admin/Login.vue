@@ -22,6 +22,7 @@
 
       <div class="login-panel">
         <div class="login-card">
+          <el-button class="back-btn" @click="goBack">← 返回选择身份</el-button>
           <div class="card-header">
             <h2>管理员登录</h2>
             <p>欢迎回来，请登录您的管理员账户</p>
@@ -92,6 +93,9 @@ const handleLogin = async () => {
   } finally {
     loading.value = false
   }
+}
+const goBack = () => {
+  router.push('/entry')
 }
 </script>
 

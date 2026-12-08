@@ -1,6 +1,7 @@
 <template>
   <div class="login-container">
     <el-card class="login-card">
+      <el-button class="back-btn" @click="goBack">← 返回选择身份</el-button>
       <h2 style="text-align:center">MindIsle 学生登录</h2>
       <el-form ref="loginFormRef" :model="loginForm" label-width="80px">
         <el-form-item label="账号">
@@ -55,6 +56,9 @@ const handleLogin = async () => {
 }
 const goRegister = () => {
   router.push('/student/register')
+}
+const goBack = () => {
+  router.push('/entry')
 }
 </script>
 <style scoped>

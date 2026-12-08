@@ -1,6 +1,7 @@
 <template>
   <div class="login-container">
     <el-card class="login-card">
+      <el-button class="back-btn" @click="goBack">← 返回选择身份</el-button>
       <h2 style="text-align:center">MindIsle 教师工作台登录</h2>
       <el-form ref="loginFormRef" :model="loginForm" label-width="80px">
         <el-form-item label="账号">
@@ -11,6 +12,9 @@
         </el-form-item>
         <el-form-item>
           <el-button type="primary" @click="handleLogin">登录</el-button>
+        </el-form-item>
+        <el-form-item>
+          <el-link type="primary" @click="goRegister">没有账号？去注册</el-link>
         </el-form-item>
       </el-form>
     </el-card>
@@ -51,6 +55,12 @@ const handleLogin = async () => {
     console.error(err)
     ElMessage.error('请求异常，请检查后端服务是否启动')
   }
+}
+const goRegister = () => {
+  router.push('/teacher/register')
+}
+const goBack = () => {
+  router.push('/entry')
 }
 </script>
 
