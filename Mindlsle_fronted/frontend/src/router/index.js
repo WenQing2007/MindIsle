@@ -109,8 +109,13 @@ const routes = [
   },
 
   {
+    path: '/entry',
+    name: 'Entry',
+    component: () => import('../views/Entry.vue')
+  },
+  {
     path: '/',
-    redirect: '/student/home'
+    redirect: '/entry'
   }
 ]
 
@@ -122,20 +127,20 @@ const router = createRouter({
 export default router
 
 router.beforeEach((to, from, next) => {
-  const whiteList = ['/student/login', '/student/register', '/teacher/login', '/teacher/register', '/admin/login']
+  const whiteList = ['/entry', '/student/login', '/student/register', '/teacher/login', '/teacher/register', '/admin/login']
   const token = localStorage.getItem('token')
   const userType = localStorage.getItem('userType')
 
   if (token) {
-    if (to.path === '/student/login' || to.path === '/teacher/login' || to.path === '/admin/login') {
+    if (to.path === '/student/login' || to.path === '/teacher/login' || to.path === '/admin/login' || to.path === '/entry') {
       if (userType === 'student') next('/student/home')
       else if (userType === 'teacher') next('/teacher/home')
-      else if (userType === 'admin') next('/admin/users')
-      else next('/')
+      else if (userType === 'admin') next('/admin/dashboard')
+      else next('/entry')
     } else if (to.path.startsWith('/admin') && userType !== 'admin') {
-      next(userType === 'teacher' ? '/teacher/home' : '/student/home')
+      next('/entry')
     } else if (to.path.startsWith('/teacher') && userType !== 'teacher') {
-      next(userType === 'admin' ? '/admin/users' : '/student/home')
+      next('/entry')
     } else {
       next()
     }
@@ -147,7 +152,7 @@ router.beforeEach((to, from, next) => {
     } else if (to.path.startsWith('/teacher')) {
       next('/teacher/login')
     } else {
-      next('/student/login')
+      next('/entry')
     }
   }
 })

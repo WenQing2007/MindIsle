@@ -22,6 +22,7 @@
 <script setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
 const router = useRouter()
 const loginFormRef = ref(null)
 const loginForm = ref({
@@ -31,7 +32,7 @@ const loginForm = ref({
 import { studentLogin } from '@/api/student'
 const handleLogin = async () => {
   if (!loginForm.value.username || !loginForm.value.password) {
-    alert("账号密码不能为空")
+    ElMessage.warning('账号密码不能为空')
     return
   }
   try {
@@ -42,14 +43,14 @@ const handleLogin = async () => {
       localStorage.setItem('userType', 'student')
       localStorage.setItem('student_id', res.data.student_id)
       localStorage.setItem('name', res.data.name)
-      alert("登录成功，跳转学生主页")
+      ElMessage.success('登录成功')
       router.push('/student/home')
     } else {
-      alert(res.msg || "登录失败")
+      ElMessage.error(res.msg || '登录失败')
     }
   } catch (err) {
     console.error(err)
-    alert("请求异常，请检查后端服务是否启动")
+    ElMessage.error('请求异常，请检查后端服务是否启动')
   }
 }
 const goRegister = () => {

@@ -21,6 +21,7 @@
 import { ref } from 'vue'
 import axios from 'axios'
 import { useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
 const router = useRouter()
 
 const loginFormRef = ref(null)
@@ -31,7 +32,7 @@ const loginForm = ref({
 
 const handleLogin = async () => {
   if (!loginForm.value.username || !loginForm.value.password) {
-    alert("账号密码不能为空")
+    ElMessage.warning('账号密码不能为空')
     return
   }
   try {
@@ -41,14 +42,14 @@ const handleLogin = async () => {
       localStorage.setItem('token', data.data.token)
       localStorage.setItem('userType', 'teacher')
       localStorage.setItem('name', data.data.name || loginForm.value.username)
-      alert("教师登录成功，跳转工作台")
+      ElMessage.success('教师登录成功')
       router.push('/teacher/home')
     } else {
-      alert(data.msg || "登录失败")
+      ElMessage.error(data.msg || '登录失败')
     }
   } catch (err) {
     console.error(err)
-    alert("请求异常，请检查后端服务是否启动")
+    ElMessage.error('请求异常，请检查后端服务是否启动')
   }
 }
 </script>

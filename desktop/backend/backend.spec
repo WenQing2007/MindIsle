@@ -9,8 +9,10 @@ import os
 
 from PyInstaller.utils.hooks import collect_all
 
-# 项目根目录（spec 文件位于 desktop/backend/ 下）
-PROJECT_ROOT = os.path.abspath(os.path.join(os.getcwd()))
+# 项目根目录（spec 文件位于 desktop/backend/ 下，向上两级即项目根）
+# 用 PyInstaller 内置的 SPECPATH 定位，比 os.getcwd() 可靠——
+# 因为 build_backend.ps1 会先 cd 到本目录再运行 PyInstaller，cwd 不一定是项目根。
+PROJECT_ROOT = os.path.abspath(os.path.join(SPECPATH, "..", ".."))
 BACKEND_DIR = os.path.join(PROJECT_ROOT, "backend")
 
 # 收集 Web 框架相关包的运行时数据（模板/元数据等）
