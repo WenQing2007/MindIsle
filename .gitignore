@@ -243,3 +243,6 @@ desktop/package-lock.json
 # 但保留 PyInstaller 打包配置脚本（不被上面 *.spec 全局规则忽略）
 !desktop/backend/backend.spec
 
+
+# slidep tool auto-generated dir under docs (not committed)
+docs/心屿项目展示/
