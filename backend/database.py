@@ -5,7 +5,14 @@ import secrets
 from datetime import datetime
 from contextlib import contextmanager
 
-DB_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "mindisle.db")
+# 数据可写根目录：桌面版（Electron）会在启动后端前注入 MINDISLE_DATA_DIR，
+# 指向用户可写目录（如 %APPDATA%\MindIsle），避免 PyInstaller 打包后写到只读临时目录；
+# 未设置时保持原行为：落在项目根 data/ 下。
+DB_PATH = os.environ.get("MINDISLE_DB_PATH") or os.path.join(
+    os.environ.get("MINDISLE_DATA_DIR")
+    or os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + os.sep + "data",
+    "mindisle.db",
+)
 
 
 def _ensure_db_dir():

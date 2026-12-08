@@ -25,7 +25,11 @@ from typing import Optional
 # ---------------------------------------------------------------------------
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(BASE_DIR)
-TTS_CACHE_DIR = os.path.join(PROJECT_ROOT, "audio", "tts_cache")
+TTS_CACHE_DIR = os.environ.get("MINDISLE_TTS_CACHE_DIR") or (
+    os.path.join(os.environ["MINDISLE_DATA_DIR"], "audio", "tts_cache")
+    if os.environ.get("MINDISLE_DATA_DIR")
+    else os.path.join(PROJECT_ROOT, "audio", "tts_cache")
+)
 os.makedirs(TTS_CACHE_DIR, exist_ok=True)
 
 # faster-whisper 首次使用需从 HuggingFace 下载模型；国内网络访问 huggingface.co

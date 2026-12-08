@@ -232,3 +232,14 @@ audio/tts_cache/*
 # Microsoft Office temp/owner lock files (~$...)
 ~$*
 
+# ================= 桌面版（Electron）构建产物 =================
+desktop/node_modules/
+desktop/release/
+desktop/backend/dist/
+desktop/backend/build/
+desktop/backend/work/
+desktop/package-lock.json
+
+# 但保留 PyInstaller 打包配置脚本（不被上面 *.spec 全局规则忽略）
+!desktop/backend/backend.spec
+

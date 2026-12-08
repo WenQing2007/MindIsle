@@ -252,3 +252,32 @@ python -m unittest discover -s tests -v
 - 所有 AI 生成内容标注 **"AI 生成，供参考，不构成诊断结论"**；
 - 高危个案必须**转介专业机构 / 心理教师**，任何环节不得隐藏危机信号；
 - 遵循《个人信息保护法》《未成年人保护法》《儿童个人信息网络保护规定》，未成年人数据**最小采集、加密存储、到期删除**，使用前获得监护人知情同意。
+
+
+---
+
+## Desktop App (Windows) -- desktop/
+
+In addition to the Web app, the whole system can be delivered as a self-contained
+**Windows desktop application** (Electron shell + PyInstaller-packaged backend).
+
+- The Electron shell (`desktop/main.js`) starts the bundled FastAPI backend on
+  `http://127.0.0.1:8321` and opens a native window. The backend self-hosts the built
+  frontend (`dist/`), so no browser install or dev proxy is needed.
+- Runtime data (SQLite DB, PDF reports, TTS cache) is persisted under
+  `%APPDATA%\MindIsle\data` (injected via `MINDISLE_DATA_DIR`), so it survives reinstalls.
+- Without an `LLM_API_KEY`, the app gracefully falls back to built-in template replies.
+
+Build the installer in one step:
+
+```powershell
+cd desktop
+.\build_app.ps1   # 1) PyInstaller backend.exe  2) npm install  3) electron-builder --win
+```
+
+Outputs:
+- `desktop/release/`              -- NSIS Windows installer
+- `desktop/release/win-unpacked/` -- portable (unpacked) runnable app
+
+See `desktop/README.md` for details, dev mode (`npm start`) and troubleshooting.
+

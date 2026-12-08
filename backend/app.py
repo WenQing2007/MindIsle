@@ -992,7 +992,22 @@ def admin_collaboration(session_id: str | None = None, admin: dict = Depends(req
 # 前端 SPA 托管（dist/ 目录）
 # ============================================================
 
-FRONTEND_DIST = os.path.join(PROJECT_ROOT, "Mindlsle_fronted", "frontend", "dist")
+def _resolve_frontend_dist():
+    # 1) 桌面版可显式注入路径（保留扩展口）
+    env = os.environ.get("MINDISLE_FRONTEND_DIR")
+    if env and os.path.isdir(env):
+        return env
+    # 2) PyInstaller 打包后：dist 已随后端打进运行时数据目录（sys._MEIPASS）
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        cand = os.path.join(meipass, "frontend_dist")
+        if os.path.isdir(cand):
+            return cand
+    # 3) 开发模式：项目自带的已构建前端 dist
+    return os.path.join(PROJECT_ROOT, "Mindlsle_fronted", "frontend", "dist")
+
+
+FRONTEND_DIST = _resolve_frontend_dist()
 
 if os.path.isdir(FRONTEND_DIST):
     @app.exception_handler(StarletteHTTPException)

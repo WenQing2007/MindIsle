@@ -17,12 +17,25 @@ from fpdf import FPDF
 
 from backend.requirements import AI_WATERMARK
 
+# PDF 中文字体：优先黑体，缺失时回退到系统常见中文字体（提升可移植性）
 FONT_REGULAR = r"C:\Windows\Fonts\simhei.ttf"
-OUTPUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "output")
+if not os.path.exists(FONT_REGULAR):
+    for _candidate in (r"C:\Windows\Fonts\msyh.ttc", r"C:\Windows\Fonts\simsun.ttc"):
+        if os.path.exists(_candidate):
+            FONT_REGULAR = _candidate
+            break
 
 
-FONT_REGULAR = r"C:\Windows\Fonts\simhei.ttf"
-OUTPUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "output")
+def _default_output_dir():
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "output")
+
+
+# 报告输出目录：支持环境变量覆盖（桌面版注入 MINDISLE_DATA_DIR / MINDISLE_OUTPUT_DIR）
+OUTPUT_DIR = os.environ.get("MINDISLE_OUTPUT_DIR") or (
+    os.path.join(os.environ["MINDISLE_DATA_DIR"], "output")
+    if os.environ.get("MINDISLE_DATA_DIR")
+    else _default_output_dir()
+)
 
 class ChinesePDF(FPDF):
     def __init__(self, *args, **kwargs):

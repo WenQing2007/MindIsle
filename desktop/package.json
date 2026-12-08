@@ -1,0 +1,52 @@
+{
+  "name": "mindisle-desktop",
+  "productName": "MindIsle心屿",
+  "version": "1.0.0",
+  "description": "MindIsle 心屿 —— 学生心理安全评估与多智能体陪伴系统（桌面版）",
+  "author": "MindIsle Team",
+  "license": "MIT",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "cn.edu.bupt.mindisle.desktop",
+    "productName": "MindIsle心屿",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "backend/dist/backend",
+        "to": "backend"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MindIsle心屿"
+    }
+  }
+}
