@@ -114,6 +114,7 @@ async function waitForBackend() {
 /* ----------------------- 窗口 ----------------------- */
 
 function createWindow() {
+  const iconPath = path.join(__dirname, 'build', 'icon.ico');
   win = new BrowserWindow({
     width: 1320,
     height: 860,
@@ -121,6 +122,7 @@ function createWindow() {
     minHeight: 700,
     autoHideMenuBar: true,
     title: 'MindIsle 心屿 · 学生心理安全评估与多智能体陪伴系统',
+    icon: iconPath,
     webPreferences: { webSecurity: true },
   });
   win.loadURL(BASE_URL);

@@ -79,6 +79,8 @@ a = Analysis(
 
 pyz = PYZ(a.pure)
 
+_ICON_PATH = os.path.join(PROJECT_ROOT, "desktop", "build", "icon.ico")
+
 exe = EXE(
     pyz,
     a.scripts,
@@ -90,6 +92,7 @@ exe = EXE(
     strip=False,
     upx=False,
     console=True,  # 保留控制台日志便于排查；正式版可改 False 并配日志文件
+    icon=_ICON_PATH if os.path.isfile(_ICON_PATH) else None,
     disable_windowed_traceback=False,
     target_arch=None,
     codesign_identity=None,
