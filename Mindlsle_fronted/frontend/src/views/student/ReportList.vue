@@ -1,7 +1,7 @@
 <template>
   <div class="report-container">
     <div class="top-bar">
-      <h3>我的心理报告</h3>
+      <el-page-header content="我的心理报告" @back="router.back()" />
       <div>
         <el-button size="small" type="primary" @click="genNewReport">✨ 生成新报告</el-button>
         <el-button size="small" @click="loadReport">🔄 刷新</el-button>
@@ -45,9 +45,12 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import axios from 'axios'
 import { getReportList, getReportDetail } from '@/api/student'
+
+const router = useRouter()
 
 const reportList = ref([])
 const dialogVisible = ref(false)

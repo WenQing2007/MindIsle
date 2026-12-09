@@ -1,7 +1,7 @@
 <template>
   <div class="teacher-page">
     <div class="top-bar">
-      <el-page-header content="学生风险预警名单"></el-page-header>
+      <el-page-header content="学生风险预警名单" @back="router.push('/teacher/home')"></el-page-header>
       <div class="top-actions">
         <span class="threshold-label">预警下限</span>
         <el-select v-model="minLevel" size="small" style="width:110px" @change="saveThreshold">
