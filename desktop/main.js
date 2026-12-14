@@ -34,6 +34,33 @@ let quitting = false;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+const isVarQuoted = (v) =>
+  (v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"));
+const stripQuotes = (v) => (isVarQuoted(v) ? v.slice(1, -1) : v);
+
+/**
+ * 读取随程序分发的 llm.env（大模型配置），解析成键值对。
+ * 支持 # 注释 / 空行 / 可选引号。打包时由 electron-builder extraResources
+ * 放到 process.resourcesPath/llm.env，实现「开箱即用、无需手配 Key」。
+ */
+function loadEnvFromFile(filePath) {
+  const out = {};
+  try {
+    if (!fs.existsSync(filePath)) return out;
+    fs.readFileSync(filePath, 'utf-8').split(/\r?\n/).forEach((line) => {
+      const t = line.trim();
+      if (!t || t.startsWith('#')) return;
+      const idx = t.indexOf('=');
+      if (idx < 1) return;
+      const k = t.slice(0, idx).trim();
+      const raw = t.slice(idx + 1).trim();
+      if (!k || !raw) return;
+      out[k] = stripQuotes(raw);
+    });
+  } catch (e) { /* ignore */ }
+  return out;
+}
+
 /* ----------------------- 后端定位 ----------------------- */
 
 function resolveBackend() {
@@ -60,7 +87,9 @@ function resolveBackend() {
 
 function startBackend() {
   const spec = resolveBackend();
-  const env = Object.assign({}, process.env, {
+  // 优先采用随包分发的大模型配置；已通过系统环境变量显式设置的优先于此，最后固化内部参数。
+  const bundledEnv = loadEnvFromFile(path.join(process.resourcesPath, 'llm.env'));
+  const env = Object.assign({}, process.env, bundledEnv, {
     MINDISLE_PORT: PORT,
     MINDISLE_DATA_DIR: path.join(app.getPath('userData'), 'data'),
     MINDISLE_LOG_LEVEL: 'warning',

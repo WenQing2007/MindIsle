@@ -29,6 +29,10 @@
       {
         "from": "backend/dist/backend",
         "to": "backend"
+      },
+      {
+        "from": "llm.env",
+        "to": "llm.env"
       }
     ],
     "win": {

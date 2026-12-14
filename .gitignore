@@ -240,6 +240,9 @@ desktop/backend/build/
 desktop/backend/work/
 desktop/package-lock.json
 
+# 桌面版随包分发的大模型配置（含真实 API Key，严禁提交到版本库）
+desktop/llm.env
+
 # 但保留 PyInstaller 打包配置脚本（不被上面 *.spec 全局规则忽略）
 !desktop/backend/backend.spec
 
