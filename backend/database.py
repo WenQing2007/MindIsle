@@ -563,14 +563,29 @@ def clear_token(user_id: int):
 
 
 def seed_default_users():
+    """幂等补全默认账号：admin / teacher（以及示例 student）。
+    缺哪个补哪个——不因“user_account 已存在其它用户”而跳过教师/管理员账号，
+    否则别人在新库先注册过学生后，教师端/后台将永久无法用默认账号登录。"""
+    # 1) 示例学生：默认学生账号需要关联一个 student 档案
     with get_connection() as conn:
-        existing = conn.execute("SELECT COUNT(*) FROM user_account").fetchone()[0]
-        if existing > 0:
-            return
+        has_student = conn.execute(
+            "SELECT COUNT(*) FROM user_account WHERE username = 'student'"
+        ).fetchone()[0]
+    if not has_student:
         student_id = add_student("王小明", gender="男", age=16, school="示例中学", grade="高二(1)班")
         create_user("student", "123456", "student", student_id)
-        create_user("teacher", "123456", "teacher")
-        create_user("admin", "123456", "admin")
+
+    # 2) 教师 / 管理员：缺失才补建（不覆盖已有同名账号）
+    for username, password, role in (
+        ("teacher", "123456", "teacher"),
+        ("admin", "123456", "admin"),
+    ):
+        with get_connection() as conn:
+            exists = conn.execute(
+                "SELECT COUNT(*) FROM user_account WHERE username = ?", (username,)
+            ).fetchone()[0]
+        if not exists:
+            create_user(username, password, role)
 
 
 # ============================================================
